@@ -289,7 +289,7 @@ export const portfolio = {
         "Fully Responsive Developer-Tool Layout"
       ],
       demoUrl: "https://dsa-as.vercel.app/",
-      githubUrl: "https://github.com/Ashwath-S-kulal/dsa-vault",
+      githubUrl: "https://github.com/Ashwath-S-kulal/dsa-vault-website",
       badge: "FRONTEND"
     },
     {
