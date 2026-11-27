@@ -258,6 +258,41 @@ export const portfolio = {
       badge: "HEALTHCARE"
     },
     {
+      id: "dsa-vault",
+      featured: false,
+      title: "DSA Vault - Serverless Algorithm & Code Tracker",
+      tag: "Frontend Developer Tool",
+      categories: ["FRONTEND", "PRODUCTIVITY"],
+      shortDesc: "A distraction-free frontend web application for organizing Data Structures and Algorithms problems, approach notes, complexity analyses, and code solutions with serverless GitHub REST API sync.",
+      longDesc:
+        "This is a minimalist, developer-focused web application built to store, organize, and revise Data Structures and Algorithms problems completely on the frontend without a dedicated backend server. It pairs instant localStorage caching with optional cloud persistence through the GitHub REST API, allowing users to push and pull structured JSON datasets directly to a private repository or secret Gist. The interface features dual dark-zinc and crisp white themes, instant multi-parameter filtering, complexity tracking, and local JSON file backup support.",
+      image: "/images/DSAVault/1.png",
+      images: [
+        "/images/DSAVault/1.png",
+        "/images/DSAVault/2.png",
+        "/images/DSAVault/3.png",
+        "/images/DSAVault/4.png",
+        "/images/DSAVault/5.png",
+        "/images/DSAVault/6.png"
+      ],
+      stack: ["React", "Vite", "Tailwind CSS", "JavaScript", "GitHub REST API", "LocalStorage", "Lucide Icons"],
+      features: [
+        "Serverless Cloud Sync via GitHub REST API (Private Repo & Gist)",
+        "Instant LocalStorage Persistence & Auto-Save",
+        "Direct Local File Sync & JSON Export/Import Backup",
+        "Dual Theme Interface (Dark Zinc & Crisp Light Mode)",
+        "Topic, Difficulty & Programming Language Filtering",
+        "Instant Search Across Problem Titles, Topics & Notes",
+        "Time & Space Complexity Tracking",
+        "Monospace Code Editor with Tab Indentation & One-Click Copy",
+        "Problem Progress Stats (Total, Easy, Medium, Hard)",
+        "Fully Responsive Developer-Tool Layout"
+      ],
+      demoUrl: "https://dsa-as.vercel.app/",
+      githubUrl: "https://github.com/Ashwath-S-kulal/dsa-vault",
+      badge: "FRONTEND"
+    },
+    {
       id: "auth-gateway",
       featured: false,
       title: "Scalable MERN Authentication Gateway",
