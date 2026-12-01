@@ -372,7 +372,6 @@ export const portfolio = {
         "/images/DSAVault/3.png",
         "/images/DSAVault/4.png",
         "/images/DSAVault/5.png",
-        "/images/DSAVault/6.png",
       ],
       stack: [
         "React",
