@@ -73,9 +73,9 @@ export default function Navbar() {
             onClick={(e) => handleNavClick(e, '#home')}
             className="flex items-center gap-2.5 group"
           >
-            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-white/20 ring-1 ring-white/10 group-hover:border-white/40 group-hover:scale-105 transition-all shadow-sm flex-shrink-0 bg-white/5">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden group-hover:border-white/40 group-hover:scale-105 transition-all shadow-sm flex-shrink-0 ">
               <Image
-                src="/images/profilepicture1.jpeg"
+                src="/images/avatar.png"
                 alt={portfolio.name}
                 fill
                 className="object-cover"

@@ -41,7 +41,7 @@ export const metadata = {
     siteName: `${portfolio.name} Portfolio`,
     images: [
       {
-        url: `/images/pto.png`,
+        url: `/images/avatar.png`,
         width: 1200,
         height: 630,
         alt: `${portfolio.name} - Portfolio`,
@@ -64,7 +64,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} scroll-smooth`}>
       <head>
-        <link rel="icon" href="/images/pto.png" />
+        <link rel="icon" href="/images/avatar.png" />
       </head>
       <body className="bg-bg text-text-secondary antialiased selection:bg-accent-cyan selection:text-black">
         {children}

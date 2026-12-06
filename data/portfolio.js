@@ -61,8 +61,8 @@ export const portfolio = {
         "Tailwind CSS",
         "Redux Toolkit",
         "Framer Motion",
-        "HTML5 / CSS3",
-        "JavaScript (ES6+)",
+        "HTML / CSS",
+        "JavaScript ",
       ],
     },
     {
