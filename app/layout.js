@@ -35,7 +35,7 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://ashwaths-dev.web.app',
+    url: 'https://ashwaths.vercel.app',
     title: `${portfolio.name} — ${portfolio.title}`,
     description: portfolio.bio,
     siteName: `${portfolio.name} Portfolio`,
