@@ -20,7 +20,7 @@ export const portfolio = {
   phone: "+91 84312 94514",
   location: "Kundapura, Karnataka, India",
   availability: "Internships / Full-time / Freelance",
-  profileImage: "/images/pto.png",
+  profileImage: "/images/ash.png",
   resumeUrl: "/resume/Resume Ashwath_S.pdf",
 
   socials: {
@@ -36,7 +36,7 @@ export const portfolio = {
   stats: [
     { value: "06+", label: "Fullstack Projects ", num: 6 },
     { value: "8.61", label: "CGPA · CSE", num: 8.61 },
-    { value: "100%", label: "Client Satisfaction", num: 100 },
+    { value: "90+", label: "Distinction-10th,12th", num: 90 },
     { value: "2026", label: "Graduating Year", num: 2026 },
   ],
 

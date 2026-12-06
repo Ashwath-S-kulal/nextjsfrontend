@@ -93,7 +93,7 @@ export default function Freelance() {
   const currentScreenshot = screenshots[activeScreenIndex] || screenshots[0];
 
   return (
-    <section id="freelance" className="py-12 lg:py-16 relative overflow-hidden">
+    <section id="freelance" className="py-12 lg:py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}

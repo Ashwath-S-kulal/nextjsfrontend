@@ -200,11 +200,6 @@ export default function Hero() {
             {/* Free-Standing Unboxed Portrait & Interactive Terminal */}
             <div className="relative w-full max-w-[320px] sm:max-w-[360px] flex flex-col items-center">
 
-              {/* Ambient Radiant Backlight Spotlight */}
-              <div className="absolute top-10 left-1/2 -translate-x-1/2 w-64 h-64 sm:w-72 sm:h-72 bg-gradient-to-tr from-cyan-500/20 via-emerald-500/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
-
-
-
               {/* Free-Standing Cutout Photo (No Card Box!) */}
               <div className="relative w-full aspect-[5/5] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]">
                 <Image

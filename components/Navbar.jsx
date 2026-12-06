@@ -91,7 +91,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Floating Navigation Pill */}
-          <nav className="hidden lg:flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-[#111114]/90 border border-white/10 backdrop-blur-xl shadow-lg">
+          <nav className="hidden lg:flex items-center gap-0.5 px-2.5 py-2.5 rounded-full bg-[#111114]/90 border border-white/10 backdrop-blur-xl shadow-lg">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (

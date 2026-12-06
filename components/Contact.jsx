@@ -10,8 +10,6 @@ import {
   ArrowUpRight,
   Send,
   MapPin,
-  Sparkles,
-  Radio
 } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { portfolio } from '@/data/portfolio';
@@ -121,11 +119,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-8 sm:py-12 relative overflow-hidden">
-      {/* Subtle Background Glow for ambiance */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
+    <section id="contact" className="py-8 sm:py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Heading with Status Indicator */}
@@ -169,13 +163,10 @@ export default function Contact() {
               variants={fadeUp}
               className="relative group rounded-2xl border border-white/[0.07] bg-white/[0.02] backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between gap-5 overflow-hidden "
             >
-              {/* Subtle top glow on hover */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent opacity-0" />
-
               {/* Top row: icon + label */}
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 duration-300 flex-shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-white/70 duration-300 flex-shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
@@ -189,7 +180,7 @@ export default function Contact() {
               <div>
                 <a
                   href={`mailto:${portfolio.email}`}
-                  className="text-sm sm:text-base font-semibold text-white/80 group-hover:text-white transition-colors duration-200 tracking-tight break-all leading-snug hover:text-cyan-300"
+                  className="text-sm sm:text-base font-semibold text-white/80 group-hover:text-white transition-colors duration-200 tracking-tight break-all leading-snug"
                 >
                   {portfolio.email}
                 </a>
@@ -204,8 +195,8 @@ export default function Contact() {
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3 h-3 text-white" />
+                      <span className="text-white">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -216,7 +207,7 @@ export default function Contact() {
                 </button>
                 <a
                   href={`mailto:${portfolio.email}`}
-                  className="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-lg font-mono text-[11px] font-bold text-white bg-cyan-500/10 border border-cyan-500/20 hover:bg-cyan-500/20 hover:border-cyan-500/40 hover:text-cyan-200 transition-all active:scale-95 group/btn ml-auto"
+                  className="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-lg font-mono text-[11px] font-bold text-white bg-white/[0.05] border border-white/[0.10] hover:bg-white/[0.10] hover:border-white/20 transition-all active:scale-95 group/btn ml-auto"
                 >
                   <span>Compose</span>
                   <Send className="w-2.5 h-2.5 transition-transform group-hover/btn:translate-x-0.5" />
@@ -229,13 +220,10 @@ export default function Contact() {
               variants={fadeUp}
               className="relative group rounded-2xl border border-white/[0.07] bg-white/[0.02] backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between gap-5 overflow-hidden"
             >
-              {/* Subtle top glow on hover */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent opacity-0" />
-
               {/* Top row: icon + label */}
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-white/70 flex-shrink-0">
                     <MessageSquare className="w-4 h-4" />
                   </div>
                   <div>
@@ -261,8 +249,8 @@ export default function Contact() {
                 >
                   {copiedPhone ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3 h-3 text-white" />
+                      <span className="text-white">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -275,7 +263,7 @@ export default function Contact() {
                   href={portfolio.socials.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-lg font-mono text-[11px] font-bold text-white bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 hover:border-emerald-500/40 hover:text-emerald-200 transition-all active:scale-95 group/btn ml-auto"
+                  className="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-lg font-mono text-[11px] font-bold text-white bg-white/[0.05] border border-white/[0.10] hover:bg-white/[0.10] hover:border-white/20 transition-all active:scale-95 group/btn ml-auto"
                 >
                   <span>Chat Now</span>
                   <ArrowUpRight className="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />

@@ -1,4 +1,3 @@
-  import AnimatedBackground from '@/components/AnimatedBackground';
   import CustomCursor from '@/components/CustomCursor';
   import Navbar from '@/components/Navbar';
   import Hero from '@/components/Hero';
@@ -13,9 +12,6 @@
   export default function Home() {
     return (
       <main className="relative min-h-screen bg-bg text-text-primary selection:bg-accent-cyan selection:text-black overflow-x-hidden">
-        {/* Dynamic Background Effects */}
-        <AnimatedBackground />
-
         {/* Desktop Custom Follower Cursor */}
         <CustomCursor />
 
