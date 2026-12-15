@@ -8,13 +8,13 @@ import { fadeUp } from '@/lib/animations';
 export default function ProjectCard({ project, onOpenDetails }) {
   return (
     <div
-      className="relative h-full rounded-2xl bg-bg-panel border border-white/5 backdrop-blur-xl p-5 flex flex-col justify-between group hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-all duration-300 overflow-hidden"
+      className="relative h-full rounded-2xl bg-white/[0.02] backdrop-blur-xl p-5 flex flex-col justify-between group hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-all duration-300 overflow-hidden"
     >
       <div>
         {/* Preview image banner */}
         <div
           onClick={() => onOpenDetails(project)}
-          className="relative h-44 sm:h-48 w-full rounded-xl overflow-hidden cursor-pointer border border-white/5 mb-4 group/item"
+          className="relative h-44 sm:h-48 w-full rounded-xl overflow-hidden cursor-pointer mb-4 group/item"
         >
           <Image
             src={project.image}

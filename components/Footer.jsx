@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import Image from 'next/image';
 import { portfolio } from '@/data/portfolio';
 
 export default function Footer() {
@@ -36,9 +37,13 @@ export default function Footer() {
           {/* Brand & Tagline */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <a href="#home" className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-white/[0.05] border border-white/10 text-white font-mono font-bold text-[10px] flex items-center justify-center">
-                AS
-              </div>
+              <Image
+                src="/images/avatar.png"
+                alt={`${portfolio.name} avatar`}
+                width={24}
+                height={24}
+                className="rounded-full object-cover"
+              />
               <span className="font-heading font-bold text-base text-text-primary">
                 {portfolio.name}
               </span>

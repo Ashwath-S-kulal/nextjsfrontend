@@ -323,7 +323,7 @@ export default function Freelance() {
                     {data.features[0].points.slice(0, 10).map((pt, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2 p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-text-secondary"
+                        className="flex items-start gap-2 p-2.5 rounded-xl bg-white/[0.02] text-xs text-text-secondary"
                       >
                         <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
                         <span>{pt}</span>
@@ -357,7 +357,7 @@ export default function Freelance() {
                     {data.features[0].points.slice(0, 10).map((pt, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2 p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-text-secondary"
+                        className="flex items-start gap-2 p-2.5 rounded-xl bg-white/[0.02] text-xs text-text-secondary"
                       >
                         <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
                         <span>Storefront: {pt}</span>
@@ -391,7 +391,7 @@ export default function Freelance() {
                     {data.features[1].points.slice(0, 10).map((pt, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2 p-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-text-secondary"
+                        className="flex items-start gap-2 p-2.5 rounded-xl bg-white/[0.02] text-xs text-text-secondary"
                       >
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
                         <span>{pt}</span>

@@ -59,7 +59,7 @@ export default function Skills() {
               <motion.div
                 key={category.id}
                 variants={fadeUp}
-                className={`relative rounded-2xl bg-bg-panel border border-white/5 p-5 sm:p-6 backdrop-blur-xl transition-all duration-300 group hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] ${mdSpan} ${lgSpan} flex flex-col justify-between`}
+                className={`relative rounded-2xl bg-white/[0.02] p-5 sm:p-6 backdrop-blur-xl transition-all duration-300 group hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(0,0,0,0.6)] ${mdSpan} ${lgSpan} flex flex-col justify-between`}
               >
 
                 <div>

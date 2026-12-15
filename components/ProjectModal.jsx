@@ -235,7 +235,7 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Right Side: Tech Stack Box right near to the snapshot (5 Cols) */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="p-5 sm:p-6 rounded-2xl bg-bg-panel/90 border border-white/10 backdrop-blur-xl h-full flex flex-col justify-between shadow-xl">
+            <div className="p-5 sm:p-6 rounded-2xl bg-bg-panel/90 backdrop-blur-xl h-full flex flex-col justify-between shadow-xl">
               <div>
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/5">
                   <h3 className="font-mono text-xs text-white uppercase tracking-wider font-semibold flex items-center gap-2">
@@ -288,7 +288,7 @@ export default function ProjectModal({ project, onClose }) {
               <Layers className="w-4 h-4 text-white" />
               <span>Architecture & Deep Overview</span>
             </h2>
-            <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02]">
               <p className="text-sm sm:text-base text-text-secondary leading-relaxed whitespace-pre-line">
                 {project.longDesc || project.shortDesc}
               </p>
@@ -306,7 +306,7 @@ export default function ProjectModal({ project, onClose }) {
                 {project.features.map((feature, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-colors text-xs sm:text-sm text-text-secondary leading-normal"
+                    className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/[0.02] transition-colors text-xs sm:text-sm text-text-secondary leading-normal"
                   >
                     <CheckCircle2 className="w-4 h-4 text-zinc-400 flex-shrink-0 mt-0.5" />
                     <span>{feature}</span>

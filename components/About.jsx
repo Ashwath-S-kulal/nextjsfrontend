@@ -32,7 +32,7 @@ export default function About() {
             viewport={{ once: true, margin: '-60px' }}
             className="lg:col-span-5"
           >
-            <div className="relative rounded-2xl bg-bg-panel/90 backdrop-blur-xl p-5 sm:p-6 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] group hover:border-white/20 transition-all duration-300">
+            <div className="relative rounded-2xl bg-white/[0.02] backdrop-blur-xl p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] group transition-all duration-300">
 
               {/* Photo & Identity info */}
               <div className="flex items-center gap-4">
@@ -111,7 +111,7 @@ export default function About() {
             {/* Quick Details Key-Value Grid */}
             <motion.div
               variants={fadeUp}
-              className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-4 rounded-xl bg-bg-panel border border-white/5"
+              className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-4 rounded-xl bg-white/[0.02]"
             >
               {portfolio.personalDetails.map((detail) => (
                 <div

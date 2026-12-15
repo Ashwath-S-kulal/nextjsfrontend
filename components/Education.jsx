@@ -30,10 +30,7 @@ export default function Education() {
             <motion.div
               key={item.degree}
               variants={fadeUp}
-              className={`relative rounded-2xl bg-bg-panel border p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)] ${item.current
-                  ? 'border-white/20 bg-gradient-to-b from-white/[0.04] to-transparent'
-                  : 'border-white/5'
-                }`}
+              className="relative rounded-2xl bg-white/[0.02] p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
             >
               <div>
                 {/* Header: Period & Status Pill */}

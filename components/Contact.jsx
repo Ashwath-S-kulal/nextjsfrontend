@@ -161,7 +161,7 @@ export default function Contact() {
             {/* 1. Email Card */}
             <motion.div
               variants={fadeUp}
-              className="relative group rounded-2xl border border-white/[0.07] bg-white/[0.02] backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between gap-5 overflow-hidden "
+              className="relative group rounded-2xl bg-white/[0.02] backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between gap-5 overflow-hidden "
             >
               {/* Top row: icon + label */}
               <div className="flex items-start justify-between">
@@ -218,7 +218,7 @@ export default function Contact() {
             {/* 2. WhatsApp Card */}
             <motion.div
               variants={fadeUp}
-              className="relative group rounded-2xl border border-white/[0.07] bg-white/[0.02] backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between gap-5 overflow-hidden"
+              className="relative group rounded-2xl bg-white/[0.02] backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between gap-5 overflow-hidden"
             >
               {/* Top row: icon + label */}
               <div className="flex items-start justify-between">
@@ -290,7 +290,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ y: -1 }}
-                  className="group flex items-center justify-between p-2 rounded-lg bg-white/[0.01] hover:bg-white/[0.04] border border-white/[0.04] hover:border-white/15 transition-all"
+                  className="group flex items-center justify-between p-2 rounded-lg bg-white/[0.01] hover:bg-white/[0.04] transition-all"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <div
