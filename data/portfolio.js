@@ -27,6 +27,7 @@ export const portfolio = {
     github: "https://github.com/Ashwath-S-kulal",
     linkedin: "https://www.linkedin.com/in/ashwath-s-56a5b2334/",
     leetcode: "https://leetcode.com/u/ashwath_s_kulal/",
+    takeuforward: "https://takeuforward.org/profile/ashwath_s_kulal",
     whatsapp: "https://wa.me/918431294514",
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",

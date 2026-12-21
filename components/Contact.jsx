@@ -53,6 +53,20 @@ const socialProfiles = [
     ),
   },
   {
+    name: 'TakeUForward',
+    handle: 'ashwath_s_kulal',
+    url: 'https://takeuforward.org/profile/ashwath_s_kulal',
+    color: '#3B82F6',
+    hoverText: 'hover:text-[#3B82F6]',
+    icon: (
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFwVMD4ysuYAKTQRxFT9dceSIJV4-Pvskr76U1lmxJWw&s"
+        className="w-4 h-4 object-contain"
+        alt="TakeUForward"
+      />
+    ),
+  },
+  {
     name: 'WhatsApp',
     handle: '+91 84312 94514',
     url: portfolio.socials.whatsapp,
@@ -173,7 +187,7 @@ export default function Contact() {
                     <p className="font-mono text-[15px] tracking-widest uppercase text-white/35 font-semibold">Email</p>
                   </div>
                 </div>
-              
+
               </div>
 
               {/* Email address */}
@@ -282,7 +296,7 @@ export default function Contact() {
             </div>
 
             {/* Compact Unboxed Social Directory Flow */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
               {socialProfiles.map((social) => (
                 <motion.a
                   key={social.name}
