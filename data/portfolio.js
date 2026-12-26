@@ -411,7 +411,7 @@ export const portfolio = {
         "Full-stack authentication system with FastAPI, React, JWT, and Cloudinary profile picture management.",
       longDesc:
         "A modern full-stack authentication system built with React and FastAPI, designed to provide secure user authentication and efficient user management. The application combines a Python-powered backend with a responsive React frontend, using Redux Toolkit for centralized state management and JWT for token-based authentication. Cloudinary integration enables seamless profile picture uploads and management, while Tailwind CSS delivers a clean and responsive user interface.",
-      image: "/images/FastAPI/Screenshot.png",
+      image: "/images/Auth FastAPI/Screenshot 2026-12-26 130951.png",
       images: [
         "/images/Auth FastAPI/Screenshot 2026-12-26 130951.png",
         "/images/Auth FastAPI/Screenshot 2026-12-26 130959.png",
@@ -451,7 +451,7 @@ export const portfolio = {
       shortDesc: "Secure user management system with Google OAuth and JWT.",
       longDesc:
         "A robust authentication gateway designed for scalability. It implements secure password hashing with Bcrypt, state management via Redux Toolkit, and persistent sessions using JWT stored in HTTP-only cookies to prevent XSS attacks.",
-      image: "/images/Auth/Screenshot 2026-05-20 125604.png",
+      image: "/images/Auth MERN/Screenshot 2026-05-20 125604.png",
       images: [
         "/images/Auth MERN/Screenshot 2026-05-20 125604.png",
         "/images/Auth MERN/Screenshot 2026-05-20 125617.png",
