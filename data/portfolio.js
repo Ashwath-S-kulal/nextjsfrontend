@@ -400,6 +400,48 @@ export const portfolio = {
       githubUrl: "https://github.com/Ashwath-S-kulal/dsa-vault-website",
       badge: "FRONTEND",
     },
+
+    {
+      id: "fastapi-auth",
+      featured: false,
+      title: "Scalable FastAPI Authentication System",
+      tag: "Full Stack Security",
+      categories: ["FULL STACK"],
+      shortDesc:
+        "Full-stack authentication system with FastAPI, React, JWT, and Cloudinary profile picture management.",
+      longDesc:
+        "A modern full-stack authentication system built with React and FastAPI, designed to provide secure user authentication and efficient user management. The application combines a Python-powered backend with a responsive React frontend, using Redux Toolkit for centralized state management and JWT for token-based authentication. Cloudinary integration enables seamless profile picture uploads and management, while Tailwind CSS delivers a clean and responsive user interface.",
+      image: "/images/FastAPI/Screenshot.png",
+      images: [
+        "/images/Auth FastAPI/Screenshot 2026-12-26 130951.png",
+        "/images/Auth FastAPI/Screenshot 2026-12-26 130959.png",
+        "/images/Auth FastAPI/Screenshot 2026-12-26 131022.png",
+        "/images/Auth FastAPI/Screenshot 2026-12-26 131035.png"
+      ],
+      stack: [
+        "React",
+        "Tailwind CSS",
+        "Redux Toolkit",
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "JWT",
+        "Cloudinary",
+      ],
+      features: [
+        "Secure user authentication and authorization",
+        "JWT-based token authentication",
+        "User registration and login functionality",
+        "Centralized authentication state management using Redux Toolkit",
+        "Profile picture upload and management using Cloudinary",
+        "RESTful API development with FastAPI",
+        "Request validation using Pydantic",
+        "Responsive frontend built with React and Tailwind CSS",
+      ],
+      demoUrl: "https://fastapi-auth-as.vercel.app/",
+      githubUrl: "https://github.com/Ashwath-S-kulal/Authentication_FASTAPI",
+      badge: "SECURITY",
+    },
     {
       id: "auth-gateway",
       featured: false,
@@ -411,9 +453,9 @@ export const portfolio = {
         "A robust authentication gateway designed for scalability. It implements secure password hashing with Bcrypt, state management via Redux Toolkit, and persistent sessions using JWT stored in HTTP-only cookies to prevent XSS attacks.",
       image: "/images/Auth/Screenshot 2026-05-20 125604.png",
       images: [
-        "/images/Auth/Screenshot 2026-05-20 125604.png",
-        "/images/Auth/Screenshot 2026-05-20 125617.png",
-        "/images/Auth/Screenshot 2026-05-20 125630.png",
+        "/images/Auth MERN/Screenshot 2026-05-20 125604.png",
+        "/images/Auth MERN/Screenshot 2026-05-20 125617.png",
+        "/images/Auth MERN/Screenshot 2026-05-20 125630.png",
       ],
       stack: [
         "React",
@@ -433,34 +475,6 @@ export const portfolio = {
       demoUrl: "https://mern-authentication-web.onrender.com",
       githubUrl: "https://github.com/Ashwath-S-kulal/MERN-Authentication-Web",
       badge: "SECURITY",
-    },
-    {
-      id: "boat-showcase",
-      featured: false,
-      title: "Product Interactive Showcase",
-      tag: "Frontend Motion Experience",
-      categories: ["FRONTEND"],
-      shortDesc: "The central hub for professional experience and skills.",
-      longDesc:
-        "A lightweight, SEO-optimized portfolio built with core web technologies. It showcases clean code structure and semantic HTML practices, serving as my primary digital identity.",
-      image: "/images/Boat/Screenshot 2026-05-20 125508.png",
-      images: [
-        "/images/Boat/Screenshot 2026-05-20 125508.png",
-        "/images/Boat/Screenshot 2026-05-20 125516.png",
-        "/images/Boat/Screenshot 2026-05-20 125523.png",
-      ],
-      stack: ["React.js", "Tailwind CSS", "Vite", "Framer Motion"],
-      features: [
-        "Semantic HTML Structure",
-        "Custom CSS Grid/Flexbox",
-        "Responsive Breakpoints",
-        "Fast Load Times",
-      ],
-
-      demoUrl: "https://smartwatch-product-showcase-website.vercel.app/",
-      githubUrl:
-        "https://github.com/Ashwath-S-kulal/Boat-product-advertising-frontend",
-      badge: "SHOWCASE",
     },
   ],
 
