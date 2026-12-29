@@ -21,9 +21,12 @@ export default function ProjectModal({ project, onClose }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const snapshots = project?.images && project.images.length > 0
+  const projectImages = project?.images && project.images.length > 0
     ? project.images
     : (project?.image ? [project.image] : []);
+  const snapshots = project?.flowdiagram && !projectImages.includes(project.flowdiagram)
+    ? [...projectImages, project.flowdiagram]
+    : projectImages;
 
   useEffect(() => {
     setActiveImageIndex(0);
@@ -79,6 +82,7 @@ export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   const currentSnapshot = snapshots[activeImageIndex] || project.image;
+  const isFlowDiagram = Boolean(project.flowdiagram) && currentSnapshot === project.flowdiagram;
 
   return (
     <motion.div
@@ -124,7 +128,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="flex items-center gap-2">
                 <Images className="w-3.5 h-3.5 text-zinc-300" />
                 <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-                  Project UI Snapshot
+                  {isFlowDiagram ? 'System Flow Diagram' : 'Project UI Snapshot'}
                 </h3>
               </div>
               <span className="font-mono text-[11px] text-text-secondary bg-white/[0.04] px-2 py-0.5 rounded border border-white/10">
@@ -143,7 +147,7 @@ export default function ProjectModal({ project, onClose }) {
                   <div className="w-2 h-2 rounded-full bg-green-500/70" />
                 </div>
                 <span className="text-[10px] text-zinc-400 truncate max-w-[220px] md:max-w-full">
-                  {project.title.toLowerCase().replace(/\s+/g, '-')}-preview
+                  {project.title.toLowerCase().replace(/\s+/g, '-')}-{isFlowDiagram ? 'system-flow' : 'preview'}
                 </span>
                 <div className="w-8" />
               </div>
@@ -161,9 +165,9 @@ export default function ProjectModal({ project, onClose }) {
                   >
                     <Image
                       src={currentSnapshot}
-                      alt={`${project.title} - Snapshot ${activeImageIndex + 1}`}
+                      alt={isFlowDiagram ? `${project.title} system flow diagram` : `${project.title} - Snapshot ${activeImageIndex + 1}`}
                       fill
-                      className="object-contain p-2"
+                      className={isFlowDiagram ? 'object-contain bg-white p-2' : 'object-contain p-2'}
                       sizes="(max-width: 1024px) 100vw, 700px"
                       priority
                     />
@@ -207,6 +211,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="flex items-center justify-start sm:justify-start gap-2 overflow-x-auto pb-1 pt-1 pl-1 no-scrollbar scroll-smooth">
                 {snapshots.map((imgSrc, idx) => {
                   const isActive = idx === activeImageIndex;
+                  const isDiagram = imgSrc === project.flowdiagram;
                   return (
                     <button
                       key={imgSrc + idx}
@@ -218,13 +223,13 @@ export default function ProjectModal({ project, onClose }) {
                     >
                       <Image
                         src={imgSrc}
-                        alt={`Snapshot ${idx + 1}`}
+                        alt={isDiagram ? 'System flow diagram' : `Snapshot ${idx + 1}`}
                         fill
-                        className="object-cover"
+                        className={isDiagram ? 'object-contain bg-white' : 'object-cover'}
                         sizes="(max-width: 768px) 60px, 70px"
                       />
                       <div className="absolute top-0.5 left-1 px-1 py-0.2 rounded bg-black/80 font-mono text-[8px] text-white">
-                        {String(idx + 1).padStart(2, '0')}
+                        {isDiagram ? 'FLOW' : String(idx + 1).padStart(2, '0')}
                       </div>
                     </button>
                   );
@@ -367,7 +372,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="flex items-center gap-3">
                
                 <span className="font-mono text-xs text-text-muted">
-                  Snapshot {activeImageIndex + 1} of {snapshots.length}
+                  {isFlowDiagram ? 'System Flow Diagram' : `Snapshot ${activeImageIndex + 1} of ${snapshots.length}`}
                 </span>
               </div>
               <button
@@ -383,7 +388,7 @@ export default function ProjectModal({ project, onClose }) {
             <div className="relative w-full flex-1 max-w-7xl max-h-[80vh] my-auto flex items-center justify-center">
               <Image
                 src={currentSnapshot}
-                alt={`${project.title} - Snapshot ${activeImageIndex + 1}`}
+                alt={isFlowDiagram ? `${project.title} system flow diagram` : `${project.title} - Snapshot ${activeImageIndex + 1}`}
                 fill
                 className="object-contain"
                 sizes="100vw"
@@ -413,24 +418,27 @@ export default function ProjectModal({ project, onClose }) {
             {/* Lightbox Bottom Thumbnails */}
             {snapshots.length > 1 && (
               <div className="flex items-center gap-2 overflow-x-auto pt-4 max-w-full no-scrollbar">
-                {snapshots.map((imgSrc, idx) => (
-                  <button
-                    key={'fs-' + imgSrc + idx}
-                    onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-16 h-10 rounded-lg overflow-hidden border transition-all ${idx === activeImageIndex
-                        ? 'border-white ring-2 ring-white/50 scale-105 opacity-100'
-                        : 'border-white/20 opacity-40 hover:opacity-80'
-                      }`}
-                  >
-                    <Image
-                      src={imgSrc}
-                      alt={`Thumb ${idx + 1}`}
-                      fill
-                      className="object-cover"
-                      sizes="64px"
-                    />
-                  </button>
-                ))}
+                {snapshots.map((imgSrc, idx) => {
+                  const isDiagram = imgSrc === project.flowdiagram;
+                  return (
+                    <button
+                      key={'fs-' + imgSrc + idx}
+                      onClick={() => setActiveImageIndex(idx)}
+                      className={`relative w-16 h-10 rounded-lg overflow-hidden border transition-all ${idx === activeImageIndex
+                          ? 'border-white ring-2 ring-white/50 scale-105 opacity-100'
+                          : 'border-white/20 opacity-40 hover:opacity-80'
+                        }`}
+                    >
+                      <Image
+                        src={imgSrc}
+                        alt={isDiagram ? 'System flow diagram' : `Thumb ${idx + 1}`}
+                        fill
+                        className={isDiagram ? 'object-contain bg-white' : 'object-cover'}
+                        sizes="64px"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </motion.div>

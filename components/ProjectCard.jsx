@@ -8,8 +8,8 @@ import { fadeUp } from '@/lib/animations';
 export default function ProjectCard({ project, onOpenDetails }) {
   return (
     <div
-      className="relative h-full rounded-2xl bg-white/[0.02] backdrop-blur-xl p-5 flex flex-col justify-between group hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-all duration-300 overflow-hidden"
-    >
+      className="relative h-full rounded-2xl bg-white/[0.02] backdrop-blur-xl p-5 flex flex-col justify-between  transition-all duration-300 overflow-hidden"
+   >
       <div>
         {/* Preview image banner */}
         <div
@@ -23,8 +23,9 @@ export default function ProjectCard({ project, onOpenDetails }) {
             className="object-cover transition-transform duration-500 group-hover/item:scale-105"
             sizes="(max-width: 768px) 100vw, 400px"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg-panel via-transparent to-transparent opacity-75" />
-          
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
+
           {project.badge && (
             <div className="absolute top-2.5 left-2.5">
               <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider bg-black/80 text-white border border-white/10 backdrop-blur-md">
@@ -52,22 +53,7 @@ export default function ProjectCard({ project, onOpenDetails }) {
           {project.shortDesc}
         </p>
 
-        {/* Tech Stack Chips */}
-        <div className="mt-3.5 flex flex-wrap gap-1">
-          {project.stack.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="px-2 py-0.5 rounded font-mono text-[10px] bg-white/[0.03] text-text-secondary border border-white/5"
-            >
-              {tech}
-            </span>
-          ))}
-          {project.stack.length > 4 && (
-            <span className="px-2 py-0.5 rounded font-mono text-[10px] bg-white/[0.02] text-text-muted border border-white/5">
-              +{project.stack.length - 4}
-            </span>
-          )}
-        </div>
+       
       </div>
 
       {/* Footer link row */}
