@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
 import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
 import { portfolio } from '@/data/portfolio';
 
 const navItems = [
@@ -17,6 +18,8 @@ const navItems = [
 ];
 
 export default function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -54,6 +57,8 @@ export default function Navbar() {
       const target = document.querySelector(href);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth' });
+      } else if (pathname?.startsWith('/projects/')) {
+        router.push(`/${href}`);
       }
     }, 40);
   };
@@ -84,8 +89,8 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-mono font-bold text-xs tracking-wider text-text-primary group-hover:text-white transition-colors">
-                {portfolio.name.toUpperCase()}
+              <span className="font-heading font-semibold text-sm tracking-tight text-text-primary group-hover:text-white transition-colors">
+                {portfolio.name}
               </span>
             </div>
           </a>
@@ -99,7 +104,7 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`relative px-3.5 py-1 text-[11px] font-mono tracking-wider transition-colors duration-150 rounded-full ${isActive
+                  className={`relative px-3.5 py-1 text-xs font-body font-medium tracking-wide transition-colors duration-150 rounded-full ${isActive
                     ? 'text-black font-semibold'
                     : 'text-text-secondary hover:text-text-primary'
                     }`}
@@ -124,7 +129,7 @@ export default function Navbar() {
               download="Resume_Ashwath_S.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-mono font-semibold tracking-wider text-text-primary bg-white/[0.05] border border-white/10 hover:bg-white hover:text-black transition-all duration-200 group"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-body font-semibold tracking-wide text-text-primary bg-white/[0.05] border border-white/10 hover:bg-white hover:text-black transition-all duration-200 group"
             >
               <span>RESUME</span>
               <Download className="w-3 h-3 transition-transform group-hover:translate-y-0.5" />
@@ -153,8 +158,8 @@ export default function Navbar() {
             className="fixed inset-0 z-[60] bg-[#050505]/98 backdrop-blur-2xl lg:hidden flex flex-col justify-center px-6 py-16"
           >
             <div className="flex flex-col gap-4 max-w-xs mx-auto w-full">
-              <span className="font-mono text-[10px] text-text-muted tracking-widest uppercase">
-                // NAVIGATION
+              <span className="font-body text-xs font-semibold text-text-muted tracking-wide uppercase">
+                Navigation
               </span>
               {navItems.map((item, index) => (
                 <a
@@ -179,7 +184,7 @@ export default function Navbar() {
                   download="Resume_Ashwath_S.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-2.5 rounded-xl font-mono text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-all shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 rounded-xl font-body text-sm font-semibold tracking-wide text-black bg-white hover:bg-zinc-200 transition-all shadow-sm"
                 >
                   <Download className="w-4 h-4" />
                   <span>DOWNLOAD RESUME</span>

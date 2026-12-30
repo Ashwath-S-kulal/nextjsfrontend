@@ -1,20 +1,21 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { fadeUp } from '@/lib/animations';
+import Link from 'next/link';
 
-export default function ProjectCard({ project, onOpenDetails }) {
+export default function ProjectCard({ project }) {
+  const detailsHref = `/projects/${project.id}`;
+
   return (
     <div
       className="relative h-full rounded-2xl bg-white/[0.02] backdrop-blur-xl p-5 flex flex-col justify-between  transition-all duration-300 overflow-hidden"
    >
       <div>
         {/* Preview image banner */}
-        <div
-          onClick={() => onOpenDetails(project)}
-          className="relative h-44 sm:h-48 w-full rounded-xl overflow-hidden cursor-pointer mb-4 group/item"
+        <Link
+          href={detailsHref}
+          className="relative h-44 sm:h-48 w-full rounded-xl overflow-hidden cursor-pointer mb-4 group/item block"
         >
           <Image
             src={project.image}
@@ -33,7 +34,7 @@ export default function ProjectCard({ project, onOpenDetails }) {
               </span>
             </div>
           )}
-        </div>
+        </Link>
 
         {/* Category Tag */}
         <span className="font-mono text-[10px] text-text-muted tracking-wider uppercase font-semibold">
@@ -41,12 +42,11 @@ export default function ProjectCard({ project, onOpenDetails }) {
         </span>
 
         {/* Title */}
-        <h3
-          onClick={() => onOpenDetails(project)}
-          className="text-base font-bold text-text-primary mt-1 cursor-pointer hover:text-white transition-colors font-heading"
-        >
-          {project.title}
-        </h3>
+        <Link href={detailsHref} className="block">
+          <h3 className="text-base font-bold text-text-primary mt-1 cursor-pointer hover:text-white transition-colors font-heading">
+            {project.title}
+          </h3>
+        </Link>
 
         {/* Short description */}
         <p className="mt-2 text-xs text-text-secondary line-clamp-2 leading-relaxed">
@@ -83,14 +83,13 @@ export default function ProjectCard({ project, onOpenDetails }) {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => onOpenDetails(project)}
+        <Link
+          href={detailsHref}
           className="font-mono text-xs text-text-secondary hover:text-white inline-flex items-center gap-1"
         >
           <span>Details</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
-        </button>
+        </Link>
       </div>
     </div>
   );

@@ -1,29 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import ProjectCard from './ProjectCard';
-import ProjectModal from './ProjectModal';
 import { portfolio } from '@/data/portfolio';
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('ALL');
-  const [selectedProject, setSelectedProject] = useState(null);
 
   const categories = ['ALL', 'FULL STACK', 'AI & ML', 'FRONTEND'];
-
-  // Listen for navigation clicks across the site to close project modal
-  useEffect(() => {
-    const handleCloseModal = () => {
-      setSelectedProject(null);
-    };
-
-    window.addEventListener('close-project-modal', handleCloseModal);
-    return () => {
-      window.removeEventListener('close-project-modal', handleCloseModal);
-    };
-  }, []);
 
   const filteredProjects = portfolio.projects.filter((p) => {
     if (activeFilter === 'ALL') return true;
@@ -109,21 +95,10 @@ export default function Projects() {
               >
                 <ProjectCard
                   project={project}
-                  onOpenDetails={setSelectedProject}
                 />
               </motion.div>
             ))}
           </motion.div>
-        </AnimatePresence>
-
-        {/* Full-Screen Deep Dive Modal */}
-        <AnimatePresence>
-          {selectedProject && (
-            <ProjectModal
-              project={selectedProject}
-              onClose={() => setSelectedProject(null)}
-            />
-          )}
         </AnimatePresence>
 
       </div>

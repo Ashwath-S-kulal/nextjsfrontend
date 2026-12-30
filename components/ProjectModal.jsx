@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
+  ArrowLeft,
   ExternalLink,
   Github,
   CheckCircle2,
@@ -16,10 +17,19 @@ import {
   Sparkles
 } from 'lucide-react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export default function ProjectModal({ project, onClose }) {
+  const router = useRouter();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const handleClose = useCallback(() => {
+    if (onClose) {
+      onClose();
+    } else {
+      router.push('/#projects');
+    }
+  }, [onClose, router]);
 
   const projectImages = project?.images && project.images.length > 0
     ? project.images
@@ -51,7 +61,7 @@ export default function ProjectModal({ project, onClose }) {
         if (isFullscreen) {
           setIsFullscreen(false);
         } else {
-          onClose();
+          handleClose();
         }
       } else if (e.key === 'ArrowLeft') {
         handlePrev();
@@ -60,13 +70,11 @@ export default function ProjectModal({ project, onClose }) {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
     };
-  }, [project, onClose, isFullscreen, handlePrev, handleNext]);
+  }, [project, handleClose, isFullscreen, handlePrev, handleNext]);
 
   // Hide hanging AI chatbot while project modal is active
   useEffect(() => {
@@ -86,25 +94,38 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-40 w-full h-full bg-[#050505] overflow-y-auto flex flex-col pt-14 sm:pt-16"
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="relative z-10 w-full min-h-screen bg-[#050505] flex flex-col"
     >
-      {/* Sticky Top Header Bar with Close Button */}
-      <div className="sticky top-0 z-30 flex items-center justify-end px-6 sm:px-12 py-3">
-        <button
-          onClick={onClose}
-          className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-text-secondary hover:text-white border border-white/10 transition-all hover:scale-105 active:scale-95"
-          aria-label="Close dialog"
-        >
-          <X className="w-5 h-5" />
-        </button>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 flex-shrink-0 flex items-center justify-between px-4 sm:px-8 py-4 border-b border-white/[0.07]"
+      >
+        <div className="flex items-center gap-4">
+          <button
+            onClick={handleClose}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-text-muted hover:text-white hover:bg-white/[0.05] border border-transparent hover:border-white/10 transition-all group"
+            aria-label="Back to projects"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+            <span className="font-mono text-xs tracking-wider hidden sm:inline">BACK</span>
+          </button>
+          <div className="h-5 w-px bg-white/[0.08]" />
+        </div>
+
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07]">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span className="font-mono text-[10px] text-text-muted tracking-widest">ONLINE</span>
+        </div>
+      </motion.div>
 
       {/* Main Full-Screen Body Container */}
-      <div className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-8 pb-6 sm:pb-8 space-y-8">
+      <div className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 pb-6 sm:pb-8 space-y-8 pt-10">
 
         {/* Title & Tag Area */}
         <div className="border-b border-white/10 pb-5">
